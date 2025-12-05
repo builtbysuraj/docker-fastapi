@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    ports:
+      # Maps local port 8080 to container port 8080
+      - "8080:8080"
+    volumes:
+      # Syncs your local app folder with the container for live reloading
+      - ./app:/code/app
+    environment:
+      - WATCHFILES_FORCE_POLLING=true # Often needed for reload to work on Windows/WSL
